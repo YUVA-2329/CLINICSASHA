@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { DOCTORS } from '../data/clinicData';
 import { Doctor, Appointment } from '../types';
 import { X, Calendar, Clock, CheckCircle2, User, Phone, Mail, FileText, QrCode, Download, ShieldCheck, Video, MapPin } from 'lucide-react';
@@ -31,6 +31,17 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
   const [symptoms, setSymptoms] = useState<string>('');
 
   const [confirmedBooking, setConfirmedBooking] = useState<Appointment | null>(null);
+
+  useEffect(() => {
+    if (step === 3 && confirmedBooking) {
+      const timer = setTimeout(() => {
+        const message = `*New Appointment Request*\n\n*Name:* ${confirmedBooking.patientName}\n*Phone:* ${confirmedBooking.patientPhone}\n*Date:* ${confirmedBooking.date}\n*Time:* ${confirmedBooking.timeSlot}\n*Doctor:* ${confirmedBooking.doctorName}\n*Booking ID:* ${confirmedBooking.bookingCode}`;
+        const url = `https://wa.me/919741893958?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
+      }, 6000);
+      return () => clearTimeout(timer);
+    }
+  }, [step, confirmedBooking]);
 
   if (!isOpen) return null;
 
