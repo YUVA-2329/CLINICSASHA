@@ -1,0 +1,6 @@
+{
+  "name": "Asha Clinic",
+  "description": "Comprehensive healthcare and medical clinic web application featuring 3D medical intro visuals, doctor appointment booking, AI symptom triage, lab tests, pharmacy orders, and patient medical portal in Bagalur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
